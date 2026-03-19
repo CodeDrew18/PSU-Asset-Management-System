@@ -1,0 +1,99 @@
+import bcrypt from "bcryptjs"
+import jwt from "jsonwebtoken"
+import { cookies } from "next/headers"
+import { query, queryOne } from "./db"
+
+const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key"
+
+export interface User {
+  id: number
+  email: string
+  full_name: string
+  role: "admin" | "department_head" | "custodian" | "viewer"
+  department: string | null
+  phone: string | null
+  status: "active" | "inactive"
+}
+
+export async function hashPassword(password: string): Promise<string> {
+  return bcrypt.hash(password, 10)
+}
+
+export async function verifyPassword(password: string, hash: string): Promise<boolean> {
+  return bcrypt.compare(password, hash)
+}
+
+export function generateToken(user: User): string {
+  return jwt.sign(
+    {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      department: user.department,
+    },
+    JWT_SECRET,
+    { expiresIn: "7d" },
+  )
+}
+
+export function verifyToken(token: string): any {
+  try {
+    return jwt.verify(token, JWT_SECRET)
+  } catch (error) {
+    return null
+  }
+}
+
+export async function getCurrentUser(): Promise<User | null> {
+  const cookieStore = await cookies()
+  const token = cookieStore.get("auth_token")?.value
+
+  if (!token) {
+    return null
+  }
+
+  const decoded = verifyToken(token)
+  if (!decoded) {
+    return null
+  }
+
+  const user = await queryOne<User>(
+    "SELECT id, email, full_name, role, department, phone, status FROM users WHERE id = ? AND status = ?",
+    [decoded.id, "active"],
+  )
+
+  return user
+}
+
+export async function setAuthCookie(token: string) {
+  const cookieStore = await cookies()
+  cookieStore.set("auth_token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+    path: "/",
+  })
+}
+
+export async function clearAuthCookie() {
+  const cookieStore = await cookies()
+  cookieStore.delete("auth_token")
+}
+
+export async function logActivity(
+  userId: number | null,
+  action: string,
+  entityType?: string,
+  entityId?: number,
+  description?: string,
+) {
+  try {
+    await query(
+      "INSERT INTO activity_logs (user_id, action, entity_type, entity_id, description) VALUES (?, ?, ?, ?, ?)",
+      [userId, action, entityType || null, entityId || null, description || null],
+    )
+  } catch (error) {
+    console.error("[v0] Failed to log activity:", error)
+  }
+}
