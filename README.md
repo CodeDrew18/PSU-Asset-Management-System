@@ -31,11 +31,9 @@ A comprehensive Asset Management and Equipment System for Pangasinan State Unive
 
 2. **Create Database**:
    - Open phpMyAdmin (http://localhost/phpmyadmin)
-   - Click "SQL" tab
-   - Copy and paste the contents of `scripts/001_create_database.sql`
-   - Click "Go" to execute
-   - Then copy and paste the contents of `scripts/002_seed_data.sql`
-   - Click "Go" to execute
+   - Create a database named `asset_management_system`
+   - Import your private schema and seed scripts (not included in this public repository)
+   - Confirm required tables exist before starting the application
 
 ### Step 2: Install and Run the Application
 
@@ -49,6 +47,7 @@ A comprehensive Asset Management and Equipment System for Pangasinan State Unive
 
    - The `.env.local` file is already configured for XAMPP default settings
    - If your MySQL has a password, update `DATABASE_PASSWORD` in `.env.local`
+   - Set `JWT_SECRET` in `.env.local` to a strong random value
 
 3. **Run the Application**:
 
@@ -60,29 +59,10 @@ A comprehensive Asset Management and Equipment System for Pangasinan State Unive
    - Open http://localhost:3000 in your browser
    - You'll be redirected to the login page
 
-### Step 3: Login
+### Step 3: Account Access
 
-Use these demo accounts:
-
-**Administrator** (Full Access)
-
-- Email: admin@psu.edu.ph
-- Password: admin123
-
-**Department Head** (Department Management)
-
-- Email: dept.head@psu.edu.ph
-- Password: admin123
-
-**Custodian** (Maintenance Management)
-
-- Email: custodian@psu.edu.ph
-- Password: admin123
-
-**Viewer** (Read-Only Access)
-
-- Email: viewer@psu.edu.ph
-- Password: admin123
+For security, public demo credentials are not included in this repository.
+Create required user accounts through your private seed process or via sign-up before login.
 
 ## System Architecture
 
@@ -234,7 +214,7 @@ The system includes:
 - Ensure MySQL is running in XAMPP
 - Check database credentials in `.env.local`
 - Verify database `psu_asset_management` exists
-- Ensure all tables are created from SQL scripts
+- Ensure your private schema and seed data were imported successfully
 
 **Port Already in Use**:
 

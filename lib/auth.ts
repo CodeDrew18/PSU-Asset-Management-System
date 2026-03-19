@@ -3,7 +3,13 @@ import jwt from "jsonwebtoken"
 import { cookies } from "next/headers"
 import { query, queryOne } from "./db"
 
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key"
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET
+  if (!secret) {
+    throw new Error("Missing JWT_SECRET environment variable")
+  }
+  return secret
+}
 
 export interface User {
   id: number
@@ -24,6 +30,7 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export function generateToken(user: User): string {
+  const jwtSecret = getJwtSecret()
   return jwt.sign(
     {
       id: user.id,
@@ -31,14 +38,15 @@ export function generateToken(user: User): string {
       role: user.role,
       department: user.department,
     },
-    JWT_SECRET,
+    jwtSecret,
     { expiresIn: "7d" },
   )
 }
 
 export function verifyToken(token: string): any {
   try {
-    return jwt.verify(token, JWT_SECRET)
+    const jwtSecret = getJwtSecret()
+    return jwt.verify(token, jwtSecret)
   } catch (error) {
     return null
   }

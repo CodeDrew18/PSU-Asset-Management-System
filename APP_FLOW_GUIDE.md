@@ -14,21 +14,16 @@ This document explains how the Asset Management System works from start to finis
 
 ### Step 2: Create Database
 - Open browser and go to: `http://localhost/phpmyadmin`
-- Click "SQL" tab at the top
-- Open `scripts/001_create_database.sql` file
-- Copy and paste the entire SQL script
-- Click "Go" button
+- Create a database named `asset_management_system`
+- Import your private schema scripts (not included in this public repository)
 - This creates:
-  - Database named `asset_management`
+  - Database named `asset_management_system`
   - All tables: users, assets, departments, categories, maintenance, notifications, activity_logs
   - Proper relationships and indexes
 
 ### Step 3: Add Initial Data
-- Still in phpMyAdmin, make sure `asset_management` database is selected
-- Click "SQL" tab again
-- Open `scripts/002_seed_data.sql` file
-- Copy and paste the entire SQL script
-- Click "Go" button
+- Still in phpMyAdmin, make sure `asset_management_system` database is selected
+- Import your private seed data scripts
 - This adds:
   - Default departments (Admin, IT, Facilities, etc.)
   - Asset categories (Computers, Furniture, etc.)
@@ -38,9 +33,7 @@ This document explains how the Asset Management System works from start to finis
 
 ### Step 4: Add Notifications (Optional)
 - In phpMyAdmin SQL tab
-- Open `scripts/003_add_notifications_data.sql` file
-- Copy and paste the script
-- Click "Go" button
+- Import optional private notification seed data
 - This adds sample notifications for testing
 
 ---
@@ -86,27 +79,8 @@ npm run dev
    - User remains on login page
 
 ### Demo Accounts Available
-```
-Admin:
-- Username: admin
-- Password: admin123
-- Access: Full system control
-
-Department Head:
-- Username: depthead
-- Password: depthead123
-- Access: Manage department assets and users
-
-Custodian:
-- Username: custodian
-- Password: custodian123
-- Access: Schedule and complete maintenance
-
-Viewer:
-- Username: viewer
-- Password: viewer123
-- Access: Read-only access
-```
+Public demo credentials are intentionally not included in this repository.
+Create access accounts using your private seed process or signup flow.
 
 ### Sign Up Process
 1. User clicks "Sign Up" link

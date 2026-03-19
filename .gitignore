@@ -25,3 +25,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local database artifacts
+*.sql
+
+# local uploaded files
+/public/uploads/*
+!/public/uploads/.gitkeep

@@ -16,13 +16,11 @@
    - Collation: `utf8mb4_general_ci`
    - Click "Create"
 
-4. **Run SQL Scripts** (In Order)
+4. **Initialize Schema and Seed Data**
    - Select your database `psu_asset_management`
    - Click "SQL" tab
-   - Open `scripts/001_create_database.sql` from the project folder
-   - Copy and paste the content into the SQL text area
-   - Click "Go" to execute
-   - Repeat for `scripts/002_seed_data.sql`
+  - Import your private schema and seed scripts (not included in this public repository)
+  - Execute and verify all required tables are present
 
 ### 2. Application Setup
 1. **Install Dependencies**
@@ -63,9 +61,7 @@
 3. Click "Sign In"
 
 **Demo Accounts Available:**
-- Admin: `admin@psu.edu.ph` / `admin123`
-- Department Head: `dept.head@psu.edu.ph` / `admin123`
-- Custodian: `custodian@psu.edu.ph` / `admin123`
+For security, public demo credentials are not included in this repository.
 
 ---
 
